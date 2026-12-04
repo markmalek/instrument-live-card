@@ -26,19 +26,44 @@
     </style>
     <script>
       // The demo has no camera for Home Assistant's stream player to play. On this page
-      // only, a drawing that moves takes the player's name, before the demo's script can
-      // define the real one. The card itself is unchanged: it asks for the player by name.
+      // only, the pool's picture, drifting slowly under a running clock, takes the
+      // player's name, before the demo's script can define the real one. The card itself
+      // is unchanged: it asks for the player by name.
       (() => {
         const define = customElements.define.bind(customElements);
+        const picture = () =>
+          `./pictures/pool-${document.body?.dataset.time === "night" ? "night" : "day"}.webp`;
         class DemoFeed extends HTMLElement {
+          #timer;
+          #onTime = () => {
+            const img = this.shadowRoot?.querySelector("img");
+            if (img) img.src = picture();
+          };
           connectedCallback() {
-            if (this.shadowRoot) return;
-            const img = document.createElement("img");
-            img.src = "./pictures/garden-feed.svg";
-            img.alt = "";
-            img.style.cssText = "display:block;width:100%;height:100%";
-            img.style.objectFit = this.fitMode === "contain" ? "contain" : "cover";
-            this.attachShadow({ mode: "open" }).append(img);
+            document.addEventListener("demo-time", this.#onTime);
+            if (!this.shadowRoot) {
+              const fit = this.fitMode === "contain" ? "contain" : "cover";
+              this.attachShadow({ mode: "open" }).innerHTML = `
+                <style>
+                  :host { display: block; position: relative; overflow: hidden; }
+                  img { display: block; width: 100%; height: 100%; object-fit: ${fit}; animation: drift 14s ease-in-out infinite alternate; }
+                  time { position: absolute; left: 12px; top: 10px; font: 600 12px/1 ui-monospace, Menlo, monospace; color: #fff; text-shadow: 0 1px 2px #000; letter-spacing: 0.04em; }
+                  @keyframes drift { from { transform: scale(1.06) translate(-1.2%, 0.8%); } to { transform: scale(1.12) translate(1.4%, -1%); } }
+                  @media (prefers-reduced-motion: reduce) { img { animation: none; } }
+                </style>
+                <img alt="" /><time></time>`;
+            }
+            this.#onTime();
+            const clock = this.shadowRoot.querySelector("time");
+            const tick = () => {
+              clock.textContent = `POOL  ${new Date().toLocaleTimeString("en-GB")}`;
+            };
+            tick();
+            this.#timer = setInterval(tick, 1000);
+          }
+          disconnectedCallback() {
+            document.removeEventListener("demo-time", this.#onTime);
+            clearInterval(this.#timer);
           }
         }
         define("ha-camera-stream", DemoFeed);
@@ -58,9 +83,10 @@
         <h1>Instrument Live Card</h1>
         <p>
           The card running in Home Assistant's own demo, on a made-up home. Press
-          <strong>Live</strong> on the garden, and change the time of day, the lamp and the TV
-          below. The pictures are drawings made for this page, and the demo has no camera, so
-          the "feed" here is a drawing that moves. Installing and every option:
+          <strong>Live</strong> on the pool, and change the time of day, the lights and the TV
+          below. The pictures are illustrations of the author's own pool and game room. The
+          demo has no camera, so the "feed" here is the pool's picture, drifting under a clock.
+          Installing and every option:
           <a href="https://github.com/markmalek/instrument-live-card">the README</a>.
         </p>
         <div class="bars">
@@ -71,7 +97,7 @@
           <div class="bar"><span>Home</span>
             <button type="button" data-time="day">Day</button>
             <button type="button" data-time="night">Night</button>
-            <button type="button" data-lamp>Lamp</button>
+            <button type="button" data-lamp>Lights</button>
           </div>
           <div class="bar"><span>TV</span>
             <button type="button" data-tv="playing">Play</button>
@@ -85,11 +111,11 @@
       <ha-embed-provider id="home">
         <script type="application/json">
           [
-            { "entity_id": "camera.garden", "state": "idle", "attributes": { "friendly_name": "Garden camera" } },
-            { "entity_id": "camera.gate", "state": "unavailable", "attributes": { "friendly_name": "Gate camera" } },
+            { "entity_id": "camera.pool", "state": "idle", "attributes": { "friendly_name": "Pool camera" } },
+            { "entity_id": "camera.spa", "state": "unavailable", "attributes": { "friendly_name": "Spa camera" } },
             { "entity_id": "sun.sun", "state": "above_horizon", "attributes": { "friendly_name": "Sun" } },
-            { "entity_id": "sensor.den_scene", "state": "day-off", "attributes": { "friendly_name": "Den scene" } },
-            { "entity_id": "media_player.den_tv", "state": "playing", "attributes": { "friendly_name": "Den TV", "media_title": "Orbit", "entity_picture": "./pictures/cover-orbit.svg" } }
+            { "entity_id": "sensor.game_room_scene", "state": "day-off", "attributes": { "friendly_name": "Game room scene" } },
+            { "entity_id": "media_player.game_room_tv", "state": "playing", "attributes": { "friendly_name": "Game room TV", "media_title": "Orbit", "entity_picture": "./pictures/cover-orbit.svg" } }
           ]
         </script>
 
@@ -98,20 +124,20 @@
           <ha-embed-card provider="home">
             <script type="text/yaml">
               type: custom:instrument-live-card
-              name: Garden
-              camera_entity: camera.garden
+              name: Pool
+              camera_entity: camera.pool
               image_entity: sun.sun
               state_image:
-                above_horizon: ./pictures/garden-day.svg
-                below_horizon: ./pictures/garden-night.svg
+                above_horizon: ./pictures/pool-day.webp
+                below_horizon: ./pictures/pool-night.webp
             </script>
           </ha-embed-card>
           <ha-embed-card provider="home">
             <script type="text/yaml">
               type: custom:instrument-live-card
-              name: Gate
-              camera_entity: camera.gate
-              image: ./pictures/garden-night.svg
+              name: Spa
+              camera_entity: camera.spa
+              image: ./pictures/pool-night-lights.webp
               aspect_ratio: "4:3"
               grid_options:
                 columns: 6
@@ -120,9 +146,12 @@
           <ha-embed-card provider="home">
             <script type="text/yaml">
               type: custom:instrument-live-card
-              name: Jardín
-              camera_entity: camera.garden
-              image: ./pictures/garden-day.svg
+              name: Piscina
+              camera_entity: camera.pool
+              image_entity: sun.sun
+              state_image:
+                above_horizon: ./pictures/pool-day.webp
+                below_horizon: ./pictures/pool-night.webp
               aspect_ratio: "4:3"
               grid_options:
                 columns: 6
@@ -139,19 +168,19 @@
           <ha-embed-card provider="home">
             <script type="text/yaml">
               type: custom:instrument-live-card
-              name: Den
-              image_entity: sensor.den_scene
+              name: Game room
+              image_entity: sensor.game_room_scene
               state_image:
-                day-off: ./pictures/den-day-off.svg
-                day-on: ./pictures/den-day-on.svg
-                night-off: ./pictures/den-night-off.svg
-                night-on: ./pictures/den-night-on.svg
+                day-off: ./pictures/game-room-day-off.webp
+                day-on: ./pictures/game-room-day-on.webp
+                night-off: ./pictures/game-room-night-off.webp
+                night-on: ./pictures/game-room-night-on.webp
               aspect_ratio: "4:3"
               overlays:
-                - entity: media_player.den_tv
-                  corners: [[55, 32.67], [77, 34], [76.81, 50.5], [55.13, 50]]
+                - entity: media_player.game_room_tv
+                  corners: [[18.45, 29.73], [37.15, 30.8], [37.4, 44.27], [19.43, 48.27]]
                   glare: true
-                  mask: ./pictures/den-tv-mask.svg
+                  mask: ./pictures/game-room-tv-mask.png
             </script>
           </ha-embed-card>
         </div>
@@ -180,7 +209,7 @@
       }
       // ?scheme=dark or ?scheme=light opens the page in that mode. For a screenshot,
       // ?shot leaves only the cards, ?time=night, ?lamp and ?tv=paused set the home, and
-      // ?live starts the garden's feed.
+      // ?live starts the pool's feed.
       if (query.has("shot")) document.body.dataset.shot = "";
       const asked = query.get("scheme");
       setScheme(asked === "dark" || asked === "light" ? asked : dark.matches ? "dark" : "light");
@@ -188,7 +217,7 @@
       await customElements.whenDefined("ha-embed-provider");
       await provider.updateComplete;
 
-      // The made-up home: the time of day, the lamp and what the TV plays.
+      // The made-up home: the time of day, the lights and what the TV plays.
       const home = { time: "day", lamp: false, tv: "playing", title: 0 };
       const TITLES = [
         { media_title: "Orbit", entity_picture: "./pictures/cover-orbit.svg" },
@@ -202,8 +231,10 @@
           entity.update({ state, attributes: { ...now.attributes, ...attributes } });
         };
         set("sun.sun", home.time === "day" ? "above_horizon" : "below_horizon");
-        set("sensor.den_scene", `${home.time}-${home.lamp ? "on" : "off"}`);
-        set("media_player.den_tv", home.tv, TITLES[home.title]);
+        set("sensor.game_room_scene", `${home.time}-${home.lamp ? "on" : "off"}`);
+        set("media_player.game_room_tv", home.tv, TITLES[home.title]);
+        document.body.dataset.time = home.time;
+        document.dispatchEvent(new Event("demo-time"));
         pressed("button[data-time]", (button) => button.dataset.time === home.time);
         pressed("button[data-lamp]", () => home.lamp);
         pressed("button[data-tv]", (button) => button.dataset.tv === home.tv);
@@ -227,7 +258,7 @@
       apply();
       if (query.has("live")) {
         await customElements.whenDefined("instrument-live-card");
-        const garden = document.querySelector("ha-embed-card");
+        const pool = document.querySelector("ha-embed-card");
         const find = () => {
           const walk = (root) => {
             for (const el of root.querySelectorAll("*")) {
@@ -237,7 +268,7 @@
             }
             return null;
           };
-          return walk(garden.shadowRoot ?? garden);
+          return walk(pool.shadowRoot ?? pool);
         };
         const wait = setInterval(() => {
           const card = find();
