@@ -1,0 +1,16 @@
+name: Suggest a change
+description: A new option, another shape, or a change to how something looks.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What you'd like
+      description: What the card should show or do.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: The dashboard or sensor you have in mind. A sketch or a screenshot helps.

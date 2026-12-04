@@ -1,0 +1,31 @@
+{
+  "name": "instrument-live-card",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Instrument Live Card, a Home Assistant dashboard card that shows a picture and swaps it for a camera's live feed.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "node --import tsx scripts/build.ts",
+    "test": "node --import tsx --test \"src/**/*.test.ts\" \"test/*.test.ts\"",
+    "coverage": "node --import tsx --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-exclude=\"**/*.test.ts\" --test-coverage-lines=97 --test-coverage-branches=94 --test-coverage-functions=98 --test \"src/**/*.test.ts\" \"test/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome ci .",
+    "lint:fix": "biome check --write .",
+    "sync:shared": "node --import tsx scripts/sync-shared.ts",
+    "demo": "npm run build && node --import tsx scripts/serve-demo.ts",
+    "check": "npm run lint && npm run typecheck && npm run coverage && npm run build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^26.6.6",
+    "esbuild": "0.28.2",
+    "jsdom": "^31.0.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

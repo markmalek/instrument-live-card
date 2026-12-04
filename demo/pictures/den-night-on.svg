@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200">
+<title>A drawing of a den at night, lamp on</title>
+<defs>
+  <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a6650"/><stop offset="1" stop-color="#4f4336"/></linearGradient>
+  <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d5636"/><stop offset="1" stop-color="#4f3826"/></linearGradient>
+  <radialGradient id="lg"><stop offset="0" stop-color="#ffd98a" stop-opacity="0.55"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a6" stop-opacity="0.38"/><stop offset="1" stop-color="#ffe7a6" stop-opacity="0"/></linearGradient>
+  <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2029"/><stop offset="0.5" stop-color="#0c0e13"/><stop offset="1" stop-color="#11141a"/></linearGradient>
+</defs>
+<rect width="1600" height="1200" fill="url(#wall)"/>
+<rect y="840" width="1600" height="360" fill="url(#floor)"/>
+<line x1="0" y1="880" x2="1600" y2="880" stroke="#000" stroke-opacity="0.08" stroke-width="3"/><line x1="0" y1="932" x2="1600" y2="932" stroke="#000" stroke-opacity="0.08" stroke-width="3"/><line x1="0" y1="984" x2="1600" y2="984" stroke="#000" stroke-opacity="0.08" stroke-width="3"/><line x1="0" y1="1036" x2="1600" y2="1036" stroke="#000" stroke-opacity="0.08" stroke-width="3"/><line x1="0" y1="1088" x2="1600" y2="1088" stroke="#000" stroke-opacity="0.08" stroke-width="3"/><line x1="0" y1="1140" x2="1600" y2="1140" stroke="#000" stroke-opacity="0.08" stroke-width="3"/><line x1="0" y1="1192" x2="1600" y2="1192" stroke="#000" stroke-opacity="0.08" stroke-width="3"/>
+<rect y="826" width="1600" height="18" fill="#a3927a"/>
+<!-- window -->
+<rect x="150" y="230" width="360" height="400" fill="#0d1836"/><circle cx="420" cy="310" r="30" fill="#f4f1dc"/><circle cx="408" cy="304" r="26" fill="#0d1836" opacity="0.92"/><circle cx="170" cy="250" r="1.4" fill="#fff" opacity="0.7"/><circle cx="253" cy="297" r="1.9" fill="#fff" opacity="0.7"/><circle cx="336" cy="344" r="2.4" fill="#fff" opacity="0.7"/><circle cx="419" cy="391" r="1.4" fill="#fff" opacity="0.7"/><circle cx="182" cy="438" r="1.9" fill="#fff" opacity="0.7"/><circle cx="265" cy="285" r="2.4" fill="#fff" opacity="0.7"/><circle cx="348" cy="332" r="1.4" fill="#fff" opacity="0.7"/><circle cx="431" cy="379" r="1.9" fill="#fff" opacity="0.7"/><circle cx="194" cy="426" r="2.4" fill="#fff" opacity="0.7"/><circle cx="277" cy="273" r="1.4" fill="#fff" opacity="0.7"/><circle cx="360" cy="320" r="1.9" fill="#fff" opacity="0.7"/><circle cx="443" cy="367" r="2.4" fill="#fff" opacity="0.7"/><circle cx="206" cy="414" r="1.4" fill="#fff" opacity="0.7"/><circle cx="289" cy="261" r="1.9" fill="#fff" opacity="0.7"/><path d="M150 560 C 240 520, 330 550, 510 530 V630 H150Z" fill="#12283a"/>
+<g fill="none" stroke="#a3927a" stroke-width="16"><rect x="150" y="230" width="360" height="400"/><line x1="330" y1="230" x2="330" y2="630"/><line x1="150" y1="430" x2="510" y2="430"/></g>
+<rect x="128" y="630" width="404" height="20" rx="4" fill="#a3927a"/>
+<!-- a picture on the wall -->
+<rect x="590" y="300" width="180" height="230" rx="6" fill="#3a2f25"/><rect x="606" y="316" width="148" height="198" fill="#a3927a"/><circle cx="680" cy="390" r="44" fill="#b48a44"/><path d="M606 514 L650 440 L700 490 L730 460 L754 514Z" fill="#2c5d63"/>
+<ellipse cx="1420" cy="560" rx="520" ry="520" fill="url(#lg)"/>
+<!-- cabinet and TV -->
+<rect x="826" y="690" width="470" height="136" rx="10" fill="#5f4833"/><rect x="826" y="690" width="470" height="22" rx="10" fill="#4c3a29"/>
+<rect x="846" y="728" width="206" height="80" rx="6" fill="#4c3a29"/><rect x="1070" y="728" width="206" height="80" rx="6" fill="#4c3a29"/>
+<rect x="1036" y="640" width="48" height="56" fill="#15171c"/><rect x="980" y="682" width="160" height="14" rx="6" fill="#15171c"/>
+<polygon points="866,378 1246,394 1243,620 868,614" fill="#15171c"/>
+<polygon points="880,392 1232,408 1229,606 882,600" fill="url(#scr)"/>
+<polygon points="880,392 1030,399 942,601 882,600" fill="#fff" opacity="0.05"/>
+<!-- lamp -->
+<polygon points="1362,470 1478,470 1560,860 1280,860" fill="url(#cone)"/>
+<rect x="1414" y="470" width="12" height="350" fill="#2c2622"/><ellipse cx="1420" cy="826" rx="60" ry="12" fill="#2c2622"/>
+<polygon points="1376,380 1464,380 1486,474 1354,474" fill="#ffe9a8"/>
+<!-- rug and sofa -->
+<ellipse cx="760" cy="1040" rx="520" ry="110" fill="#8c7858"/>
+<rect x="60" y="760" width="620" height="240" rx="40" fill="#2c5d63"/><rect x="40" y="840" width="660" height="210" rx="36" fill="#37727a"/>
+<rect x="30" y="800" width="90" height="250" rx="34" fill="#2c5d63"/><rect x="620" y="800" width="90" height="250" rx="34" fill="#2c5d63"/>
+<rect x="150" y="770" width="200" height="130" rx="28" fill="#b48a44" opacity="0.9"/>
+<!-- plant, in front of the TV's corner -->
+<path d="M812.0 700.0 C733.3 670.7 705.9 564.9 732.3 520.9 C782.6 530.7 842.9 621.9 812.0 700.0Z M842.0 690.0 C781.1 627.0 784.0 499.5 818.0 461.3 C859.2 491.6 888.5 615.7 842.0 690.0Z M878.0 706.0 C843.7 636.9 887.5 540.7 930.4 523.4 C957.5 560.8 943.7 665.5 878.0 706.0Z M790.0 730.0 C722.8 732.4 676.3 662.6 685.8 622.1 C726.6 614.0 794.7 662.9 790.0 730.0Z M906.0 736.0 C895.6 674.6 953.9 622.4 992.2 625.7 C1004.6 662.1 968.1 731.2 906.0 736.0Z" fill="#2f6f45"/>
+<path d="M842.0 690.0 C781.1 627.0 784.0 499.5 818.0 461.3 C859.2 491.6 888.5 615.7 842.0 690.0Z M790.0 730.0 C722.8 732.4 676.3 662.6 685.8 622.1 C726.6 614.0 794.7 662.9 790.0 730.0Z" fill="#265c39"/>
+<polygon points="786,716 902,716 884,826 804,826" fill="#8f5237"/><rect x="778" y="700" width="132" height="24" rx="8" fill="#8f5237"/>
+</svg>

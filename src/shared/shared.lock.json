@@ -1,0 +1,8 @@
+{
+  "source": "markmalek/instrument-card-template",
+  "path": "src/shared",
+  "files": {
+    "scheme.test.ts": "f8746304fe58b321335a932251f98cc9f572037b94ec3cd3131c3a9b7eb36425",
+    "scheme.ts": "e0785fef30ae973b0bd1dc84143634c8dc8dd5b1b33dd63c2c58f298409707af"
+  }
+}

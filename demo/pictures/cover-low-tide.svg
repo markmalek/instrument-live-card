@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+<title>A made-up film cover: Low Tide</title>
+<defs><linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf8a"/><stop offset="0.55" stop-color="#ff8f70"/><stop offset="1" stop-color="#3b6c8f"/></linearGradient></defs>
+<rect width="960" height="540" fill="url(#k)"/>
+<circle cx="700" cy="250" r="92" fill="#fff3c9"/>
+<path d="M0 320 C 160 290, 320 350, 480 320 S 800 290, 960 320 V540 H0Z" fill="#2f6f93"/>
+<path d="M0 380 C 160 350, 320 410, 480 380 S 800 350, 960 380 V540 H0Z" fill="#245a7a"/>
+<path d="M0 440 C 160 410, 320 470, 480 440 S 800 410, 960 440 V540 H0Z" fill="#1a4560"/>
+<text x="64" y="150" font-family="Georgia, 'Times New Roman', serif" font-size="92" font-weight="700" fill="#17324a" letter-spacing="6">Low Tide</text>
+<text x="68" y="194" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" fill="#17324a" letter-spacing="6">A MADE-UP SERIES</text>
+</svg>

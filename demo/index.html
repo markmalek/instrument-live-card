@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Instrument Live Card: live demo</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { margin: 0; padding: 24px 16px 48px; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f3f4f6; color: #111827; }
+      body[data-scheme="dark"] { background: #111318; color: #e5e7eb; }
+      main { max-width: 1024px; margin: 0 auto; }
+      /* ?shot leaves only the cards, for a screenshot. */
+      body[data-shot] .intro { display: none; }
+      h1 { font-size: 22px; margin: 0 0 4px; }
+      p { margin: 0 0 16px; line-height: 1.5; }
+      a { color: inherit; }
+      .bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; align-items: center; }
+      .bar span { min-width: 64px; font-size: 14px; opacity: 0.75; }
+      button { font: inherit; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+      button[aria-pressed="true"] { background: #2563eb; border-color: #2563eb; color: #fff; }
+      .bars { margin: 0 0 20px; }
+      /* Laid out as a sections view lays cards out: sections 320 to 500 pixels wide,
+         each a grid of 12 columns. A card takes the columns it asks for. */
+      .sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 500px)); gap: 24px; justify-content: center; align-items: start; }
+      .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; }
+    </style>
+    <script>
+      // The demo has no camera for Home Assistant's stream player to play. On this page
+      // only, a drawing that moves takes the player's name, before the demo's script can
+      // define the real one. The card itself is unchanged: it asks for the player by name.
+      (() => {
+        const define = customElements.define.bind(customElements);
+        class DemoFeed extends HTMLElement {
+          connectedCallback() {
+            if (this.shadowRoot) return;
+            const img = document.createElement("img");
+            img.src = "./pictures/garden-feed.svg";
+            img.alt = "";
+            img.style.cssText = "display:block;width:100%;height:100%";
+            img.style.objectFit = this.fitMode === "contain" ? "contain" : "cover";
+            this.attachShadow({ mode: "open" }).append(img);
+          }
+        }
+        define("ha-camera-stream", DemoFeed);
+        customElements.define = (name, element, options) => {
+          if (name !== "ha-camera-stream") define(name, element, options);
+        };
+      })();
+    </script>
+    <!-- Home Assistant's demo: real dashboard cards on a made-up home, all in the browser. -->
+    <script type="module" src="https://demo.home-assistant.io/embed.js"></script>
+    <!-- The card, after the demo's script. -->
+    <script type="module" src="./instrument-live-card.js"></script>
+  </head>
+  <body>
+    <main>
+      <header class="intro">
+        <h1>Instrument Live Card</h1>
+        <p>
+          The card running in Home Assistant's own demo, on a made-up home. Press
+          <strong>Live</strong> on the garden, and change the time of day, the lamp and the TV
+          below. The pictures are drawings made for this page, and the demo has no camera, so
+          the "feed" here is a drawing that moves. Installing and every option:
+          <a href="https://github.com/markmalek/instrument-live-card">the README</a>.
+        </p>
+        <div class="bars">
+          <div class="bar"><span>Theme</span>
+            <button type="button" data-set="light">Light</button>
+            <button type="button" data-set="dark">Dark</button>
+          </div>
+          <div class="bar"><span>Home</span>
+            <button type="button" data-time="day">Day</button>
+            <button type="button" data-time="night">Night</button>
+            <button type="button" data-lamp>Lamp</button>
+          </div>
+          <div class="bar"><span>TV</span>
+            <button type="button" data-tv="playing">Play</button>
+            <button type="button" data-tv="paused">Pause</button>
+            <button type="button" data-tv="off">Off</button>
+            <button type="button" data-next>Next title</button>
+          </div>
+        </div>
+      </header>
+
+      <ha-embed-provider id="home">
+        <script type="application/json">
+          [
+            { "entity_id": "camera.garden", "state": "idle", "attributes": { "friendly_name": "Garden camera" } },
+            { "entity_id": "camera.gate", "state": "unavailable", "attributes": { "friendly_name": "Gate camera" } },
+            { "entity_id": "sun.sun", "state": "above_horizon", "attributes": { "friendly_name": "Sun" } },
+            { "entity_id": "sensor.den_scene", "state": "day-off", "attributes": { "friendly_name": "Den scene" } },
+            { "entity_id": "media_player.den_tv", "state": "playing", "attributes": { "friendly_name": "Den TV", "media_title": "Orbit", "entity_picture": "./pictures/cover-orbit.svg" } }
+          ]
+        </script>
+
+        <div class="sections">
+        <div class="grid">
+          <ha-embed-card provider="home">
+            <script type="text/yaml">
+              type: custom:instrument-live-card
+              name: Garden
+              camera_entity: camera.garden
+              image_entity: sun.sun
+              state_image:
+                above_horizon: ./pictures/garden-day.svg
+                below_horizon: ./pictures/garden-night.svg
+            </script>
+          </ha-embed-card>
+          <ha-embed-card provider="home">
+            <script type="text/yaml">
+              type: custom:instrument-live-card
+              name: Gate
+              camera_entity: camera.gate
+              image: ./pictures/garden-night.svg
+              aspect_ratio: "4:3"
+              grid_options:
+                columns: 6
+            </script>
+          </ha-embed-card>
+          <ha-embed-card provider="home">
+            <script type="text/yaml">
+              type: custom:instrument-live-card
+              name: Jardín
+              camera_entity: camera.garden
+              image: ./pictures/garden-day.svg
+              aspect_ratio: "4:3"
+              grid_options:
+                columns: 6
+              labels:
+                live: En vivo
+                connecting: Conectando
+                no_signal: Sin señal
+                show_live: Mostrar la cámara en vivo
+                show_picture: Mostrar la imagen
+            </script>
+          </ha-embed-card>
+        </div>
+        <div class="grid">
+          <ha-embed-card provider="home">
+            <script type="text/yaml">
+              type: custom:instrument-live-card
+              name: Den
+              image_entity: sensor.den_scene
+              state_image:
+                day-off: ./pictures/den-day-off.svg
+                day-on: ./pictures/den-day-on.svg
+                night-off: ./pictures/den-night-off.svg
+                night-on: ./pictures/den-night-on.svg
+              aspect_ratio: "4:3"
+              overlays:
+                - entity: media_player.den_tv
+                  corners: [[55, 32.67], [77, 34], [76.81, 50.5], [55.13, 50]]
+                  glare: true
+                  mask: ./pictures/den-tv-mask.svg
+            </script>
+          </ha-embed-card>
+        </div>
+        </div>
+      </ha-embed-provider>
+    </main>
+
+    <script type="module">
+      const provider = document.querySelector("ha-embed-provider");
+      const query = new URLSearchParams(location.search);
+      const dark = matchMedia("(prefers-color-scheme: dark)");
+      const pressed = (selector, on) => {
+        for (const button of document.querySelectorAll(selector)) {
+          button.setAttribute("aria-pressed", String(on(button)));
+        }
+      };
+
+      /** Light or dark for the page and for the demo's cards. */
+      function setScheme(scheme) {
+        provider.setAttribute("color-scheme", scheme);
+        document.body.dataset.scheme = scheme;
+        pressed("button[data-set]", (button) => button.dataset.set === scheme);
+      }
+      for (const button of document.querySelectorAll("button[data-set]")) {
+        button.addEventListener("click", () => setScheme(button.dataset.set));
+      }
+      // ?scheme=dark or ?scheme=light opens the page in that mode. For a screenshot,
+      // ?shot leaves only the cards, ?time=night, ?lamp and ?tv=paused set the home, and
+      // ?live starts the garden's feed.
+      if (query.has("shot")) document.body.dataset.shot = "";
+      const asked = query.get("scheme");
+      setScheme(asked === "dark" || asked === "light" ? asked : dark.matches ? "dark" : "light");
+
+      await customElements.whenDefined("ha-embed-provider");
+      await provider.updateComplete;
+
+      // The made-up home: the time of day, the lamp and what the TV plays.
+      const home = { time: "day", lamp: false, tv: "playing", title: 0 };
+      const TITLES = [
+        { media_title: "Orbit", entity_picture: "./pictures/cover-orbit.svg" },
+        { media_title: "Low Tide", entity_picture: "./pictures/cover-low-tide.svg" },
+      ];
+      function apply() {
+        const set = (id, state, attributes) => {
+          const entity = provider.hass?.mockEntities?.[id];
+          const now = provider.hass?.states?.[id];
+          if (!entity || !now) return;
+          entity.update({ state, attributes: { ...now.attributes, ...attributes } });
+        };
+        set("sun.sun", home.time === "day" ? "above_horizon" : "below_horizon");
+        set("sensor.den_scene", `${home.time}-${home.lamp ? "on" : "off"}`);
+        set("media_player.den_tv", home.tv, TITLES[home.title]);
+        pressed("button[data-time]", (button) => button.dataset.time === home.time);
+        pressed("button[data-lamp]", () => home.lamp);
+        pressed("button[data-tv]", (button) => button.dataset.tv === home.tv);
+      }
+      const on = (selector, change) => {
+        for (const button of document.querySelectorAll(selector)) {
+          button.addEventListener("click", () => {
+            change(button);
+            apply();
+          });
+        }
+      };
+      on("button[data-time]", (button) => { home.time = button.dataset.time; });
+      on("button[data-lamp]", () => { home.lamp = !home.lamp; });
+      on("button[data-tv]", (button) => { home.tv = button.dataset.tv; });
+      on("button[data-next]", () => { home.title = (home.title + 1) % TITLES.length; });
+
+      if (query.get("time") === "night") home.time = "night";
+      if (query.has("lamp")) home.lamp = true;
+      if (["playing", "paused", "off"].includes(query.get("tv"))) home.tv = query.get("tv");
+      apply();
+      if (query.has("live")) {
+        await customElements.whenDefined("instrument-live-card");
+        const garden = document.querySelector("ha-embed-card");
+        const find = () => {
+          const walk = (root) => {
+            for (const el of root.querySelectorAll("*")) {
+              if (el.localName === "instrument-live-card") return el;
+              const inner = el.shadowRoot && walk(el.shadowRoot);
+              if (inner) return inner;
+            }
+            return null;
+          };
+          return walk(garden.shadowRoot ?? garden);
+        };
+        const wait = setInterval(() => {
+          const card = find();
+          const button = card?.shadowRoot?.querySelector(".lc-btn");
+          if (!button) return;
+          clearInterval(wait);
+          button.click();
+        }, 200);
+      }
+    </script>
+  </body>
+</html>
