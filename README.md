@@ -22,12 +22,13 @@ and fades when it changes.
 
 ## Screenshots
 
-<img width="49%" alt="Four live cards in dark mode: a garden camera playing its feed, a gate camera that is offline, a garden card with Spanish words, and a den at night with a film's cover art on its TV" src="https://raw.githubusercontent.com/markmalek/instrument-live-card/main/assets/cards-dark.png" /> <img width="49%" alt="The same cards in light mode, by day: the garden shows its picture, and the den's lamp is off" src="https://raw.githubusercontent.com/markmalek/instrument-live-card/main/assets/cards-light.png" />
+<img width="49%" alt="Four live cards in dark mode, at night: a pool camera playing its feed, a spa camera that is offline, a pool card with Spanish words, and a game room lit by its accent lights with a film's cover art on its TV" src="https://raw.githubusercontent.com/markmalek/instrument-live-card/main/assets/cards-dark.png" /> <img width="49%" alt="The same cards in light mode, by day: the pool shows its picture, and the game room's lights are off" src="https://raw.githubusercontent.com/markmalek/instrument-live-card/main/assets/cards-light.png" />
 
 These are the card under Home Assistant's default theme, on a made-up home. The
-pictures are drawings made for the demo. Try it in your browser:
+pictures are illustrations of the author's own pool and game room, and the cover art
+on the TV is made up. Try it in your browser:
 [live demo](https://markmalek.github.io/instrument-live-card/). The demo has no camera,
-so its "feed" is a drawing that moves.
+so its "feed" is the pool's picture, drifting under a clock.
 
 ## What it needs
 

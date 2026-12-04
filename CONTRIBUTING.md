@@ -84,10 +84,11 @@ npm run demo      # builds the card and serves http://localhost:5174
 ```
 
 The page runs the card inside Home Assistant's own demo, on a made-up home, with a
-light and dark switch and buttons for the time of day, a lamp and a TV. The demo has no
-camera: on that page only, a drawing that moves stands in for Home Assistant's stream
-player. Opening an entity's dialog does nothing there. The pictures in `demo/pictures/`
-are drawings made for the page.
+light and dark switch and buttons for the time of day, the lights and a TV. The demo has
+no camera: on that page only, the pool's picture, drifting under a clock, stands in for
+Home Assistant's stream player. Opening an entity's dialog does nothing there. The
+pictures in `demo/pictures/` are illustrations of the author's own pool and game room,
+and the two covers are made up.
 
 ### In a local Home Assistant
 
