@@ -131,7 +131,7 @@ jsdom has no layout, so nothing here tests how the card looks. Look at it, as ab
 
 Changes reach `main` only through a pull request, and CI and the HACS check have to
 pass before it can merge. Pull requests are squash-merged, so the title becomes the
-commit message: write it as a short command, such as "Keep the feed on while the tab is hidden".
+commit message: write it as a short command, such as "Bring the picture back when the camera drops out".
 
 - Keep one change per pull request.
 - Include before and after screenshots, in dark and light mode, for anything visual.
