@@ -20,12 +20,12 @@
     "check": "npm run lint && npm run typecheck && npm run coverage && npm run build"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.12",
     "@types/jsdom": "^30.0.0",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
     "esbuild": "0.28.2",
-    "jsdom": "^31.0.1",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "jsdom": "^31.3.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
   }
 }
